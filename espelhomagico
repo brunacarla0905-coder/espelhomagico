@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Espelho Mágico</title>
+  <style>
+    body { 
+      margin: 0; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      background: black; 
+    }
+    video { 
+      transform: scaleX(-1); /* espelha a imagem */
+      width: 100%; 
+      height: auto; 
+    }
+  </style>
+</head>
+<body>
+  <video id="espelho" autoplay playsinline></video>
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
+      .then(stream => {
+        document.getElementById('espelho').srcObject = stream;
+      })
+      .catch(err => console.error("Erro ao acessar câmera: ", err));
+  </script>
+</body>
+</html>
